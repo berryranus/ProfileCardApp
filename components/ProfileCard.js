@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { SPACING, RADII, FONTS } from '../theme';
 
-// Android'de LayoutAnimation'ı aktifleştirmek için gerekli
+// Android için LayoutAnimation ayarı
 if (Platform.OS === 'android') {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
     UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -22,7 +22,19 @@ export default function ProfileCard({ name, role, bio, currentTheme, isLargeScre
 
   const handleLike = () => {
     setLiked(!liked);
-    console.log('Profile Liked!');
+    // İsim bilgisiyle beraber log atıyoruz
+    console.log(`Profile Liked: ${name}`);
+  };
+
+  const handleFollow = () => {
+    const newFollowingState = !following;
+    setFollowing(newFollowingState);
+    // Takip edildi veya bırakıldı bilgisini isimle yazdırıyoruz
+    if (newFollowingState) {
+      console.log(`Followed: ${name}`);
+    } else {
+      console.log(`Unfollowed: ${name}`);
+    }
   };
 
   return (
@@ -52,6 +64,7 @@ export default function ProfileCard({ name, role, bio, currentTheme, isLargeScre
 
       {/* Butonlar */}
       <View style={styles.buttonContainer}>
+        {/* Like Butonu */}
         <Pressable 
           style={({ pressed }) => [
             styles.button,
@@ -63,12 +76,13 @@ export default function ProfileCard({ name, role, bio, currentTheme, isLargeScre
             <Text style={styles.buttonText}>{liked ? "Liked" : "Like"}</Text>
         </Pressable>
 
+        {/* Follow Butonu */}
         <Pressable 
           style={({ pressed }) => [
             styles.button,
             { backgroundColor: pressed ? '#457b9d' : (following ? '#1d3557' : '#457b9d'), marginLeft: SPACING.sm }
           ]}
-          onPress={() => setFollowing(!following)}
+          onPress={handleFollow}
         >
             <Ionicons name={following ? "checkmark" : "person-add"} size={20} color="#fff" />
             <Text style={styles.buttonText}>{following ? "Following" : "Follow"}</Text>
