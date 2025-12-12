@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, useWindowDimensions } from 'react-native';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SPACING, RADII, FONTS } from '../theme';
@@ -6,6 +6,11 @@ import { COLORS, SPACING, RADII, FONTS } from '../theme';
 export default function ProfileScreen() {
   const [theme, setTheme] = useState('light');
   const currentTheme = COLORS[theme];
+  
+  // Responsive Mantık: Ekran genişliğini alıyoruz
+  const { width } = useWindowDimensions();
+  // Eğer genişlik 500'den büyükse (tablet vb.) true döner
+  const isLargeScreen = width > 500;
 
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light');
@@ -14,7 +19,6 @@ export default function ProfileScreen() {
   return (
     <View style={[styles.container, { backgroundColor: currentTheme.bg }]}>
       
-      {/* Theme Toggle Button */}
       <Pressable onPress={toggleTheme} style={styles.themeToggle}>
         <Ionicons 
           name={theme === 'light' ? 'moon' : 'sunny'} 
@@ -23,14 +27,20 @@ export default function ProfileScreen() {
         />
       </Pressable>
 
-      {/* Profile Card */}
       <View style={[
         styles.card,
-        { backgroundColor: currentTheme.card }
+        { 
+          backgroundColor: currentTheme.card,
+          // Dinamik stil: Büyük ekranda %60, küçük ekranda %85 genişlik
+          width: isLargeScreen ? '60%' : '85%',
+          // Dinamik stil: Büyük ekranda daha fazla iç boşluk
+          padding: isLargeScreen ? SPACING.xl : SPACING.lg,
+        }
       ]}>
         <Ionicons 
           name="person-circle-outline" 
-          size={80} 
+          // İkon boyutu da ekran büyüklüğüne göre değişiyor
+          size={isLargeScreen ? 100 : 80} 
           color={currentTheme.text} 
         />
         <Text style={[styles.name, { color: currentTheme.text }]}>
@@ -40,7 +50,6 @@ export default function ProfileScreen() {
           Mobile Developer
         </Text>
 
-        {/* Like Button */}
         <Pressable 
           style={({ pressed }) => [
             styles.likeButton,
@@ -70,10 +79,9 @@ const styles = StyleSheet.create({
     padding: SPACING.sm,
   },
   card: {
-    width: '85%',
+    // width ve padding buradan kaldırıldı, yukarıda dinamik (inline style) olarak veriliyor.
     borderRadius: RADII.md,
     alignItems: 'center',
-    padding: SPACING.lg,
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 8,
