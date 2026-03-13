@@ -92,7 +92,7 @@ Expo Go App: Installed on your physical mobile device.
 
 ### Step 1: Clone the Repository
 ```bash
-git clone [https://github.com/YOUR_GITHUB_USERNAME/ProfileCardApp.git](https://github.com/YOUR_GITHUB_USERNAME/ProfileCardApp.git)
+git clone [https://github.com/berryranus/ProfileCardApp.git](https://github.com/berryranus/ProfileCardApp.git)
 cd ProfileCardApp
 ```
 
